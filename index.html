@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LIVE Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Quicksand:wght@500;600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* same LIVE tokens as LIVE Tickets and the LIVE Tour Shop: red stage curtain, white-on-red name plate, neon tube type */
+:root{
+  --bg:#0b0708; --surface:rgba(22,12,14,.92); --line:#3a2226;
+  --fg:#f8f2f3; --muted:#c3abb0; --live:#ff2b4a; --tube:#ffd6dc;
+  --display:"Archivo Black","Arial Black",system-ui,sans-serif;
+  --neon:"Quicksand","Varela Round",system-ui,sans-serif;
+  --body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;
+  --halo:0 0 6px var(--live),0 0 16px var(--live),0 0 34px var(--live);
+  --r:14px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{color:var(--fg);font:16px/1.5 var(--body);min-height:100vh;-webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(ellipse 60% 42% at 50% 26%, rgba(255,32,56,.28), transparent 72%),
+    linear-gradient(to bottom, rgba(0,0,0,.2), rgba(0,0,0,.72)),
+    repeating-linear-gradient(90deg,#0f0204 0,#3d060d 2.2%,#6a0b16 3.6%,#4a0710 4.6%,#0f0204 7%),
+    var(--bg);
+  background-attachment:fixed}
+.plate{font:400 1em/1 var(--display);color:#fff;-webkit-text-stroke:.22em var(--live);paint-order:stroke fill;text-transform:uppercase}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px 56px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0;flex-wrap:wrap}
+.bar .plate{font-size:20px}
+.live-pill{display:inline-flex;align-items:center;gap:6px;font:600 13px/1 var(--neon);letter-spacing:.08em;color:var(--tube);border:2px solid var(--tube);padding:5px 9px;border-radius:8px;text-shadow:var(--halo);box-shadow:0 0 6px var(--live),0 0 14px var(--live),inset 0 0 6px var(--live)}
+.live-pill::before{content:"";width:7px;height:7px;border:2px solid var(--tube);border-radius:50%}
+
+.hero{padding:40px 0 36px;text-align:center}
+.eyebrow{font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.18em;color:var(--muted)}
+.hero .plate{display:block;font-size:clamp(26px,5vw,40px);margin:18px 0 14px}
+h1{margin:0;display:inline-flex;align-items:center;gap:.3em;font:500 clamp(64px,16vw,120px)/1 var(--neon);letter-spacing:.05em;color:var(--tube);padding:.15em .45em;border:3px solid var(--tube);border-radius:.3em;text-shadow:var(--halo);box-shadow:0 0 8px var(--live),0 0 24px var(--live),inset 0 0 14px rgba(255,43,74,.7);animation:neon 5s infinite}
+h1 i{width:.28em;height:.28em;border:3px solid var(--tube);border-radius:50%;box-shadow:var(--halo)}
+@keyframes neon{0%,92%,96%,100%{opacity:1}94%{opacity:.55}}
+.hero p{max-width:50ch;margin:26px auto 0;font-size:18px;color:var(--muted)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:16px}
+.site{display:flex;flex-direction:column;gap:10px;background:var(--surface);color:var(--fg);text-decoration:none;padding:20px;border:1px solid var(--line);border-radius:var(--r);transition:transform .15s,border-color .15s,box-shadow .15s}
+.site:hover,.site:focus-visible{transform:translateY(-3px);border-color:var(--live);box-shadow:0 0 0 1px var(--live),0 0 22px rgba(255,43,74,.35)}
+.site:focus-visible{outline:3px solid var(--tube);outline-offset:3px}
+.site .ico{font-size:30px;line-height:1}
+.site h2{margin:0;font:400 24px/1.1 var(--display);text-transform:uppercase;letter-spacing:.01em}
+.site p{margin:0;color:var(--muted);font-size:15px;flex:1}
+.site .go{font:500 13px var(--neon);letter-spacing:.06em;color:var(--tube);text-shadow:0 0 8px var(--live)}
+.site.big{grid-column:1/-1;background:var(--live);border-color:var(--live);color:#fff}
+.site.big p{color:#fff;opacity:.85}
+.site.big h2{font-size:clamp(30px,6vw,44px)}
+.site.big .go{color:#fff;text-shadow:none}
+footer{margin-top:36px;font:12px var(--mono);color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <span class="plate">Finn Shapiro</span>
+    <span class="live-pill">LIVE</span>
+  </header>
+
+  <section class="hero">
+    <span class="eyebrow">Everything LIVE, in one place</span>
+    <span class="plate">Finn Shapiro</span>
+    <h1><i aria-hidden="true"></i>LIVE</h1>
+    <p>The LIVE show is Saturday, September 18, 2027. Tickets, merch, leaks and more, all here.</p>
+  </section>
+
+  <main class="grid" id="grid"></main>
+
+  <footer>© 2027 Finn Shapiro · LIVE</footer>
+</div>
+
+<script>
+/* =====================================================================
+   THE SITES: add, remove or reorder them here. big: true = a full-width card.
+   ===================================================================== */
+const GH = "https://qwerty-ally.github.io/";
+const SITES = [
+  { ico:"🎟️", name:"Tickets",        text:"Get your free seat for the LIVE show.", url:GH + "live-tickets/", go:"Get a ticket", big:true },
+  { ico:"🛍️", name:"Tour shop",      text:"CDs, the tour book, tees and everything else from the LIVE tour.", url:GH + "live-tour-shop/", go:"Shop LIVE" },
+  { ico:"💡", name:"Lightstick",     text:"The official Finn Shapiro lightstick. Launches September 18 at 8:00 PM ET.", url:GH + "live-tour-shop/lightstick.html", go:"See the lightstick" },
+  { ico:"👀", name:"Leaks",          text:"Snippets and teasers before anyone else.", url:GH + "live-leaks/", go:"See the leaks" },
+  { ico:"⏳", name:"Countdown",      text:"Counting down to LIVE.", url:GH + "live-countdown/", go:"Watch the clock" },
+  { ico:"📻", name:"Finn Shapiro Radio", text:"Finn's songs on the air all day, shuffled. Everyone hears the same song at the same time.", url:GH + "vintage-radio/", go:"Tune in" }
+];
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" })[c]);
+document.getElementById("grid").innerHTML = SITES.map(s => `<a class="site${s.big ? " big" : ""}" href="${esc(s.url)}">
+  <span class="ico" aria-hidden="true">${s.ico}</span><h2>${esc(s.name)}</h2><p>${esc(s.text)}</p><span class="go">${esc(s.go)} →</span></a>`).join("");
+</script>
+</body>
+</html>
